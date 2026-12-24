@@ -166,22 +166,34 @@ target="_blank" style="color:#20df76;">
 <p>جميع الحقوق محفوظة © 2026</p>
 </footer>
 
-<script>
-function searchPlayers(){
-const input=document.getElementById('searchInput').value.trim().toLowerCase();
-const cards=document.querySelectorAll('.card');
-let found=0;
-cards.forEach(card=>{
-const match=card.dataset.name.toLowerCase().includes(input);
-card.style.display=match?'block':'none';
-if(match)found++;
-});
-document.getElementById('message').textContent=found?'':'ما لقيناش هاد اللاعب.';
+
+function searchPlayers() {
+  const input = document.getElementById("searchInput");
+  const cards = document.querySelectorAll(".players .card[data-name]");
+  const query = input.value.trim().toLowerCase();
+  let found = 0;
+
+  cards.forEach(card => {
+    const name = card.dataset.name.toLowerCase();
+    const match = name.includes(query);
+
+    card.style.display = match ? "block" : "none";
+
+    if (match) found++;
+  });
+
+  const message = document.getElementById("message");
+
+  if (message) {
+    message.textContent = query
+      ? (found ? `تم العثور على ${found} لاعب` : "لم يتم العثور على لاعب")
+      : "";
+  }
 }
-document.getElementById('searchInput').addEventListener('keydown',function(e){
-if(e.key==='Enter')searchPlayers();
-});
-</script>
+
+document.getElementById("searchInput")
+  .addEventListener("input", searchPlayers);
+
 
 </body>
 </html>
